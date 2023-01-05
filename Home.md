@@ -1,0 +1,15 @@
+| Nombre de la columna | Tipo | Proposito |  Observaciones | 
+|-----------|:-----------:|-----------:|  -----------:| 
+| Index|String| Basicamente muestra un listado en forma de numeros enteros que sirve a manera de indice para saber el numero total de columnas  | esta lista en el codigo puede llegar a ser un poco confusa puesto que al  numeros enteros tendriamos que aplicar ciertas metodos para poder trabajarlos|  | 
+| budget | String | esta columna nos presenta un listado con todos los presupuestos de la peliculas dados por su correspondiente distribuidora |lo que destaca de esta columna esque en algunas filas no existe siquiera valor pero esto no es un impedimento para la pelicula esto porque en la tabla podemos apreciar su popularidad mas no su ganancia.||
+| genres | String |esta columna presenta todos los generos que esten presentes en su respectiva pelicula lo que es bastante util dependiendo de los gustos del usuario.|esta columna cuenta con algunas filas que solo contienen un dato "genero" que como mencione esto no es un impedimento mas bien una solucion mas rapida a que tipo de pelicula ver dependiendo de las preferencias del usuario ||
+| homepage |String | la columna es simple nos proporciona un link directo hacia la pagina principal de la distuibuidora de la pelicula que sirve mas que nada para localizar rapidamente la pelicula |en algunas filas de esta columna no existe dato alguno sim embargo esto no es de impedimento para la localizacion de la pelicula puesto que esta igual cuenta con popularidad de igual manera en algunos casos esto no parece afecat su resultado financiero||
+| id |String  | resumidamente este columna nos presenta la identificacion de la pelicula |si obersavamos la tabla toda esta columna cuenta con un dato algo que en si es buena señal y sabemos que la pelicula cuenta con id||
+| keywords| String|esta columna muestra las palabras clave que contiene no solo la pelicula puede ser tambien para la distribucion, trama de la pelicula, marketing, marca registrada, citacion de personajes, etc | esta columna puede no parecerlo pero es de gran ayudar para los usuarios que quieran disfrutar de su personaje favorito o tema de interes* `` |
+| $$I=\int_0^1\mathrm({\frac{1}{\sqrt{1+x^2})}}\mathrm{d}x $$ | 0.1312686666| 0.00000016339 |0.00206466|0.785398 |
+| $$I=\int_0^1\mathrm({\frac{1}{\sqrt{1+x^2})}}\mathrm{d}x $$ | 0.1312686666| 0.00000016339 |0.00206466|0.785398 |
+| $$I=\int_0^1\mathrm({\frac{1}{\sqrt{1+x^2})}}\mathrm{d}x $$ | 0.1312686666| 0.00000016339 |0.00206466|0.785398 |
+| $$I=\int_0^1\mathrm({\frac{1}{\sqrt{1+x^2})}}\mathrm{d}x $$ | 0.1312686666| 0.00000016339 |0.00206466|0.785398 |
+| $$I=\int_0^1\mathrm({\frac{1}{\sqrt{1+x^2})}}\mathrm{d}x $$ | 0.1312686666| 0.00000016339 |0.00206466|0.785398 |
+| $$I=\int_0^1\mathrm({\frac{1}{\sqrt{1+x^2})}}\mathrm{d}x $$ | 0.1312686666| 0.00000016339 |0.00206466|0.785398 |
+| $$I=\int_0^1\mathrm({\frac{1}{\sqrt{1+x^2})}}\mathrm{d}x $$ | 0.1312686666| 0.00000016339 |0.00206466|0.785398 |
