@@ -36,13 +36,14 @@ Ya realizada la lectura del CSV, estamos listos para el siguiente apartado, el a
 
 El análisis exploratorio de estos datos se basará en lo siguiente:
 
-### Estadisticas Basicas(máximo,íinimo,promedio)
+### Estadisticas Basicas(máximom,íinimo,promedio)
 
 ### Frecuencias
 
+### Análisis acompañado de graficas de valores nulos y ceros 
+
 ### Graficas(Representaciónes en diagrama de barras,histogramas,etc)
 
-### Análisis acompañado de graficas de valores nulos y ceros 
 
 Todos estos análisis se harán en las columnas de tipo numérico y texto (String y JSON).
 
@@ -86,7 +87,7 @@ Valor avgPre = sumaPresupuesto / longitudPresupuesto; // Se crea un valor promed
 
 Y utilizamos estas sentencias como referencia para las estadísticas de las demás columnas (existen variaciones, algunas deben ser convertidas a real o long (número entero grande) dependiendo de la naturaleza de los valores de la columna.
 
-### Análisis Columnas Numericas(Frecuencias)
+### Análisis Columnas Texto(Frecuencias)
 
 En las columnas de tipo texto cómo original_language, original_title, keywords y etc, no podemos realizar estadisticas basicas , ya que estas solo corresponden con el analisis de valores tipo numericos, entonces para este caso, haremos frecuencia(Numero de veces que repite un elemento).
 
@@ -150,7 +151,7 @@ Nota: En algunas columnas de tipo texto, existen palabras sin separador definido
 
 En este dataset existen 4 columnas JSON que son las siguientes:
 
-ProductionCompanies:  Arreglo de Objetos(JSONArray): 
+### ProductionCompanies:  Arreglo de Objetos(JSONArray): 
 
 [
    {
@@ -171,7 +172,60 @@ ProductionCompanies:  Arreglo de Objetos(JSONArray):
    }
 ]
 
-Production Countries: JSON De tipo Arreglo(JSONArray):
+### Production Countries: JSON De tipo Arreglo(JSONArray):
 
 
 [{"iso_3166_1": "US", "name": "United States of America"}, {"iso_3166_1": "GB", "name": "United Kingdom"}]
+
+### Spoken Languages: JSON De tipo Arreglo(JSONArray):
+
+[{"iso_639_1": "en", "name": "English"}]
+
+
+### Crew: JSON De tipo Arreglo(JSONArray):
+
+[
+   {
+      "name":"Andrew Stanton",
+      "gender":2,
+      "department":"Writing",
+      "job":"Screenplay",
+      "credit_id":"52fe479ac3a36847f813eaa3",
+      "id":7
+   },
+   {
+      "name":"Andrew Stanton",
+      "gender":2,
+      "department":"Directing",
+      "job":"Director",
+      "credit_id":"52fe479ac3a36847f813ea65",
+      "id":7
+   }
+]
+
+Para sacar la frecuencia de este tipo de datos, a continuación como referencia las sentencias de análisis en unos de los 4 JSON que hay:
+
+  val productionCountries = data
+
+    .flatMap(row => row.get("production_countries"))
+
+    .map(row => Json.parse(row))
+
+    .flatMap(jsonData => jsonData \\ "name")
+
+
+    .map(jsValue => jsValue.as[String])
+
+Accedemos a la columna JSON "production_countries" luego parseamos esta columna , con la funcion flatMap, sacamos el elemento de la clave "name"
+mapeamos y tratamos nuestro jsValue como un String.
+
+------------------------------------------------------------------------------
+    .groupBy(identity)
+    .map { case (keyword, lista) => (keyword, lista.size) }
+    .toList
+    .sortBy(_._2)
+    .reverse
+    .take(10)
+  println(productionCountries)
+
+
