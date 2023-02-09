@@ -2,6 +2,9 @@
 La descripción de los datos que formaron parte del proceso para la realizacion del proyecto se pueden visualizar en la pagina que le antecede a esta, puede ver el analisis de cada tipo de dato(columnas) , como su nombre,tipo,proposito y observaciones.
 ## **Lectura del CSV**
 
+Que es un CSV?
+Archivo de texto plano que separa valores con comas, para representar datos tabulares. Fácil de importar y exportar en hojas de cálculo y bases de datos.
+
 Primeramente para  la obtención del archivo moviedataset.csv para su lectura, fue mediante las siguientes asignaturas:
 1. Asignatura Programación Funcional y Reactiva: Taller Grupal Semana 10 2Bimestre (GitHub)
 2. Practicum 1.1: Anuncio del Docente por la plataforma EVA
@@ -29,3 +32,13 @@ reader.close()
 Ya realizada la lecutura del CSV, estamos listos para el siguiente apartado, el analisis exploratorio de los datos
 
 ## **Analisis Exploratorio**
+
+El analisis exploratorio de estos datos, se basara en lo siguiente: 
+
+###Estadisticas Basicas(maximo,minimo,promedio)
+
+###Graficas(Representaciónes en diagrama de barras,histogramas,etc)
+
+###Analisis acompañado de graficas de valores nulos y ceros 
+
+Todos estos analisis se haran las columnas de tipo numerico y texto.
