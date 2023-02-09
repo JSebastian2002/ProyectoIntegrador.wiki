@@ -38,8 +38,20 @@ El analisis exploratorio de estos datos, se basara en lo siguiente:
 
 ### Estadisticas Basicas(maximo,minimo,promedio)
 
+### Frecuencias
+
 ### Graficas(Representaciónes en diagrama de barras,histogramas,etc)
 
 ### Analisis acompañado de graficas de valores nulos y ceros 
 
-Todos estos analisis se haran las columnas de tipo numerico y texto.
+Todos estos analisis se haran en las columnas de tipo numerico y texto(String y JSON).
+
+Para hacer las estadisticas basicas de las columnas numericas, debemos transformarlas a un valor de tipo numerico(Int,Double,Long) , para realizar esto primeramente con nuestro val data(aqui se almacenan todo el cojunto de datos del dataset) , debemos asignarle un nuevo val que puede tomar el nombre de la columna a la que vamos analizar, por ejemplo:   val budget = data  que corresponde a el presupuesto de la pelicula, luego con la funcion map, mapear para acceder a los valores de la columna "budget", luego hacer otro map para transformar los valores a entero(Int).
+
+Ejemplo:
+
+  val presupuesto = data //asignamos 
+    .map(elemento => elemento("budget") mediante el mapeo accedemos a la columna budget
+    .map(_.toint) //Convertimos a Int
+
+
