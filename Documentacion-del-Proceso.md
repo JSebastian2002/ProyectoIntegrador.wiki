@@ -46,22 +46,30 @@ El análisis exploratorio de estos datos se basará en lo siguiente:
 
 Todos estos análisis se harán en las columnas de tipo numérico y texto (String y JSON).
 
+### Análisis Columnas Numericas(Estadisticas Basicas)
+
 Para hacer las estadísticas básicas de las columnas numéricas, debemos transformarlas a un valor de tipo numérico (Int, Double, Long), para realizar esto, primero con nuestro val "data" (aquí se almacenan todo el conjunto de datos del dataset), debemos asignarle un nuevo val que puede tomar el nombre de la columna a la que vamos a analizar, por ejemplo: val "budget" = data que corresponde al presupuesto de la película, luego con la función "map", mapear para acceder a los valores de la columna "budget", luego hacer otro "map" para transformar los valores a entero (Int).
 
 Ejemplo:
 
 val presupuesto = data // asignamos
+
 .map(elemento => elemento("budget")) // mediante el mapeo accedemos a la columna "budget"
+
 .map(_.toInt) // Convertimos a Int.
 
 Ojo: Algunas columnas deben ser convertidas a un valor numérico con "Try", ya que pueden contener excepciones, por ejemplo:
 
 val ingresos = data // ingresos (valores numéricos muy grandes: "250000000000", se requiere transformar a "toLong")
+
 .map(elem => elem("revenue")) // Accediendo a la columna "revenue"
+
 .map(elem => Try {
 elem.toLong // Se hace un "try" mediante el mapeado de la columna
+
 })
 .filter(f => f.isSuccess) // Filtra todos los elementos transformados correctamente
+
 .map(_.get) // Obtenemos los valores mediante la función "map" y la función "get"
 
 Y en este ejemplo observamos las sentencias generales para tener listo nuestros valores para realizar la respectiva estadística, siguiendo con el primer ejemplo:
@@ -78,6 +86,23 @@ Valor avgPre = sumaPresupuesto / longitudPresupuesto; // Se crea un valor promed
 
 Y utilizamos estas sentencias como referencia para las estadísticas de las demás columnas (existen variaciones, algunas deben ser convertidas a real o long (número entero grande) dependiendo de la naturaleza de los valores de la columna.
 
+### Análisis Columnas Numericas(Frecuencias)
+
+En las columnas de tipo texto cómo original_language, original_title, keywords y etc, no podemos realizar estadisticas basicas , ya que estas solo corresponden con el analisis de valores tipo numericos, entonces para este caso, haremos frecuencia(Numero de veces que repite un elemento).
+
+Para sacar las frecuencias de cada columna usaremos como referencia estas sentencias:
+
+    .flatMap(elem => elem.get("nombredelacolumna_texto"))   //Accedemos a los elementos de la columna especificá
+
+    .groupBy(identity)     // Agrupamos los elementos mediante un groupby identity(expresión lamda = x => x)
+
+    .map { case (keyword, lista) => (keyword, lista.size) }       //Keyword(elemento), lista.size(veces que se repitio)
+
+    .toList // Transformamos a Lista
+
+    .sortBy(_._2) // Con esta función ordenamos los elementos de menor a mayor
+
+    .reverse // Se pasa a ordenar de mayor a menor
 
 
 
