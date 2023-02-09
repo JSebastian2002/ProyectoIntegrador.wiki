@@ -24,9 +24,8 @@ val reader = CSVReader.open(new File("<ruta_a>/movie_dataset.csv"))
 val data = reader.allWithHeaders()
 reader.close()
 
-PD:
 
-En (new File("<ruta_a>/movie_dataset.csv")) : Se debe colocar la ruta especifica en donde se ubica nuestro archivo CSV
+(new File("<ruta_a>/movie_dataset.csv")) : Se debe colocar la ruta especifica en donde se ubica nuestro archivo CSV
 
 Ya realizada la lecutura del CSV, estamos listos para el siguiente apartado, el analisis exploratorio de los datos
 
