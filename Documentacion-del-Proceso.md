@@ -3,6 +3,7 @@ La descripción de los datos que formaron parte del proceso para la realizacion 
 ## **Lectura del CSV**
 
 Que es un CSV?
+
 Archivo de texto plano que separa valores con comas, para representar datos tabulares. Fácil de importar y exportar en hojas de cálculo y bases de datos.
 
 Primeramente para  la obtención del archivo moviedataset.csv para su lectura, fue mediante las siguientes asignaturas:
@@ -35,10 +36,10 @@ Ya realizada la lecutura del CSV, estamos listos para el siguiente apartado, el 
 
 El analisis exploratorio de estos datos, se basara en lo siguiente: 
 
-###Estadisticas Basicas(maximo,minimo,promedio)
+### Estadisticas Basicas(maximo,minimo,promedio)
 
-###Graficas(Representaciónes en diagrama de barras,histogramas,etc)
+### Graficas(Representaciónes en diagrama de barras,histogramas,etc)
 
-###Analisis acompañado de graficas de valores nulos y ceros 
+### Analisis acompañado de graficas de valores nulos y ceros 
 
 Todos estos analisis se haran las columnas de tipo numerico y texto.
