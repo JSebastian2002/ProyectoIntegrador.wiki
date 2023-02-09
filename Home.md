@@ -24,4 +24,4 @@
 | cast| String |muestra informacion clara de los nombres de los actores en las diversas peliculas en pocas palabras los encargados de darle vida a los personajes| esta columna puede contar con nombres de actores repetidos, otro dato de esta columna es que los actores tambien forman parte de que tan popular es una pelicula|
 | crew | Boolean | proporciona informacion relacionada a la casilla anterior pesuto que tamiben nos muestra datos sobre las personas que tambien tienen un rol en la productoras de las peliculas | estos datos por lo general pasa sin pena ni gloria puesto que a los usuarios casi no le interesa saber quien hace que cosa en las peliculas solo la ven y punto |
 | director | String| proporciona informacion del director de la pelicula | para la mayoria el dato mas importante de una pelicula es su director puesto que es el encargado de sacar provecho de la historia que se cuenta sim embargo aqui tambien entra el crew de la pelicula puesto que el director suele contar con personas que ayudan a la hora de dirigir y montar una pelicula|
-|-----------|:-----------:|-----------:|  -----------:| 
+
