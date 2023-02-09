@@ -1,42 +1,42 @@
 ## **Descripción de los Datos**
-La descripción de los datos que formaron parte del proceso para la realizacion del proyecto se pueden visualizar en la pagina que le antecede a esta, puede ver el analisis de cada tipo de dato(columnas) , como su nombre,tipo,proposito y observaciones.
+La descripción de los datos que formaron parte del proceso para la realización del proyecto se puede visualizar en la página que le antecede a esta. Se puede ver el análisis de cada tipo de dato (columnas), como su nombre, tipo, propósito y observaciones.
 ## **Lectura del CSV**
 
 Que es un CSV?
 
 Archivo de texto plano que separa valores con comas, para representar datos tabulares. Fácil de importar y exportar en hojas de cálculo y bases de datos.
 
-Primeramente para  la obtención del archivo moviedataset.csv para su lectura, fue mediante las siguientes asignaturas:
+Primeramente para la obtención del archivo "moviedataset.csv" para su lectura, fue mediante las siguientes asignaturas:
 1. Asignatura Programación Funcional y Reactiva: Taller Grupal Semana 10 2Bimestre (GitHub)
 2. Practicum 1.1: Anuncio del Docente por la plataforma EVA
 
-Para su respectiva lectura, se requerió crear un Proyecto SBT del lenguaje de programación Scala en los entornos de desarrollo Intellijidea o GitPud.
-En nuestro proyecto SBT, nos ubicamos en "build.sbt" y agregamos las siguiente dependencia: 
+Para su respectiva lectura, se requirió crear un proyecto SBT del lenguaje de programación Scala en los entornos de desarrollo IntelliJ IDEA o GitHub.
+En nuestro proyecto SBT, nos ubicamos en "build.sbt" y agregamos la siguiente dependencia:
 
 ### "libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10"" 
 
-Con la finalidad de poder acceder a sus metodos y clases que nos permitirá hacer la respectiva Lectura del dataset.
-Luego creamos una clase de tipo Object con el nombre "Main" la cual heredera la clase App.
+Con la finalidad de poder acceder a sus métodos y clases que nos permitirán hacer la respectiva lectura del dataset. Luego creamos una clase de tipo Object con el nombre "Main", la cual heredará la clase App.
 
 Añadimos los siguientes imports en nuestro Main:
+
 ### import com.github.tototoshi.csv._
 ### import java.io.File
 
-Las siguientes sentencias van al inicio de nuestro programa, permiten la lectura del archivo CSV
+Las siguientes sentencias van al inicio de nuestro programa y permiten la lectura del archivo CSV:
 
 val reader = CSVReader.open(new File("<ruta_a>/movie_dataset.csv"))
 val data = reader.allWithHeaders()
 reader.close()
 
-(new File("<ruta_a>/movie_dataset.csv")) : En esta linea se debe colocar la ruta especifica en donde se ubica nuestro archivo CSV
+(new File("<ruta_a>/movie_dataset.csv")) : En esta línea se debe colocar la ruta específica en donde se ubica nuestro archivo CSV.
 
-Ya realizada la lecutura del CSV, estamos listos para el siguiente apartado, el analisis exploratorio de los datos
+Ya realizada la lectura del CSV, estamos listos para el siguiente apartado, el análisis exploratorio de los datos.
 
-## **Analisis Exploratorio**
+## **Análisis Exploratorio**
 
-El analisis exploratorio de estos datos, se basara en lo siguiente: 
+El análisis exploratorio de estos datos se basará en lo siguiente:
 
-### Estadisticas Basicas(maximo,minimo,promedio)
+### Estadisticas Basicas(máximo,íinimo,promedio)
 
 ### Frecuencias
 
