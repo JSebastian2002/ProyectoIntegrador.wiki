@@ -7,7 +7,9 @@ Primeramente para  la obtención del archivo moviedataset.csv para su lectura, f
 2. Practicum 1.1: Anuncio del Docente por la plataforma EVA
 
 Para su respectiva lectura, se requerió crear un Proyecto SBT del lenguaje de programación Scala en los entornos de desarrollo Intellijidea o GitPud.
-En nuestro proyecto SBT, nos ubicamos en "build.sbt" y agregamos las siguiente dependencia: "libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10"" con la finalidad de poder acceder a sus metodos y clases que nos permitirá hacer la respectiva Lectura del dataset.
+En nuestro proyecto SBT, nos ubicamos en "build.sbt" y agregamos las siguiente dependencia: 
+"libraryDependencies += "com.github.tototoshi" %% "scala-csv" % "1.3.10"" 
+con la finalidad de poder acceder a sus metodos y clases que nos permitirá hacer la respectiva Lectura del dataset.
 Luego creamos una clase de tipo Object con el nombre "Main" la cual heredera la clase App.
 
 Añadimos los siguientes imports en nuestro Main:
@@ -15,6 +17,7 @@ Añadimos los siguientes imports en nuestro Main:
 ### import java.io.File
 
 La siguiente sentencia va al inicio de nuestro programa, esta sentencia permite la lectura del archivo CSV
+
 val reader = CSVReader.open(new File("<ruta_a>/movie_dataset.csv"))
 val data = reader.allWithHeaders()
 reader.close()
