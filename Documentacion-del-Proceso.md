@@ -92,17 +92,81 @@ En las columnas de tipo texto cómo original_language, original_title, keywords 
 
 Para sacar las frecuencias de cada columna usaremos como referencia estas sentencias:
 
-    .flatMap(elem => elem.get("nombredelacolumna_texto"))   //Accedemos a los elementos de la columna especificá
+    flatMap(elem => elem.get("nombredelacolumna_texto"))   //Accedemos a los elementos de la columna especificá
 
-    .groupBy(identity)     // Agrupamos los elementos mediante un groupby identity(expresión lamda = x => x)
+    groupBy(identity)     // Agrupamos los elementos mediante un groupby identity(expresión lamda = x => x)
 
-    .map { case (keyword, lista) => (keyword, lista.size) }       //Keyword(elemento), lista.size(veces que se repitio)
+    map { case (keyword, lista) => (keyword, lista.size) }       //Keyword(elemento), lista.size(veces que se repitio)
 
-    .toList // Transformamos a Lista
+    toList // Transformamos a Lista
 
-    .sortBy(_._2) // Con esta función ordenamos los elementos de menor a mayor
+    sortBy(_._2) // Con esta función ordenamos los elementos de menor a mayor
 
-    .reverse // Se pasa a ordenar de mayor a menor
+    reverse // Se pasa a ordenar de mayor a menor
+
+Nota: En algunas columnas de tipo texto, existen palabras sin separador definido, las cuales son: "keywords" y "genres" , para solucionar este problema con las siguientes sentencias:
+
+//Keywords
+
+  val keywords = data
+
+    .flatMap(elem => elem.get("keywords"))
+
+    .flatMap(elem => elem.split("\\s")) //Funcion Split para remplazar los espacios en blanco
+
+    .filter(f1 => f1 != "on")
+
+    .filter(f1 => f1 != "of")
+
+    .filter(vacios => vacios.trim.nonEmpty) 
+
+//Genres
+
+  val genres = data
+
+    .flatMap(elem => elem.get("genres")) 
+
+    .flatMap(elem => elem.split("\\s"))  //Funcion Split para remplazar los espacios en blanco
+
+    .map {
+      case "Science" => "Science Fiction"           
+      case "Fiction" => null
+      case x => x
+    }
+    .filter(f => f != null)
+
+    .groupBy(identity)
+
+    .map { case (keyword, lista) => (keyword, lista.size) }
+
+    .toList
+
+    .sortBy(_._2)
+
+    .reverse
 
 
+### Frecuencias en columnas tipo JSON
 
+En este dataset existen 4 columnas JSON que son las siguientes:
+
+ProductionCompanies:  Arreglo de Objetos(JSONArray): [
+   {
+      "name":"Ingenious Film Partners",
+      "id":289
+   },
+   {
+      "name":"Twentieth Century Fox Film Corporation",
+      "id":306
+   },
+   {
+      "name":"Dune Entertainment",
+      "id":444
+   },
+   {
+      "name":"Lightstorm Entertainment",
+      "id":574
+   }
+]
+
+Production Countries: 
