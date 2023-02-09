@@ -50,24 +50,43 @@ Para hacer las estadisticas basicas de las columnas numericas, debemos transform
 
 Ejemplo:
 
-  val presupuesto = data //asignamos 
+     val presupuesto = data //asignamos.
 
-    .map(elemento => elemento("budget") mediante el mapeo accedemos a la columna budget
+    .map(elemento => elemento("budget") mediante el mapeo accedemos a la columna budget.
 
-    .map(_.toint) //Convertimos a Int
+    .map(_.toint) //Convertimos a Int.
 
-Y en este ejemplo observamos las sentencias generales para tener listo nuestros valores para realizar la respectiva estadistica, siguiendo con el ejemplo: 
+Ojo: Algunas columnas deben ser convertidas a un valor numerico con Try , ya que pueden contener exepciones, por ejemplo:
 
-  val maxpre = presupuesto.map(_.).max  //creamos una variable maxpre que sera igual a presupuesto mapeado a max que devuelve el valor mas alto de la columna 
+  
+  val revenue = data //Ingresos(valores numericos muy grandes: "250000000000" , se requiere transformar a toLong
 
-  val minpre = presupuesto.map(_.).filter(_ != 0).min  //creamos una variable minpre que sera igual a presupuesto mapeado a y luego filtrado para que solo devuelva todo aquellos valores diferente de 0 y aplica la funcion min(devuelve el valor minimo de la columna
+    .map(elem => elem("revenue")) //Accediendo a la columna "revenue" 
+
+    .map(elem => Try {
+      (elem.toLong
+//Se hace un try mediante el mapeado de la columna
+    })
+
+    .filter(f => f.isSuccess)   // Filtra todos los elementos transoformados correctamente.
+
+    .map(_.get)  // Obtenemos los valores mediante la funcion maeo y la funcion get
+
+Y en este ejemplo observamos las sentencias generales para tener listo nuestros valores para realizar la respectiva estadistica, siguiendo con el primer ejemplo: 
+
+  val maxpre = presupuesto.map(_.).max  //creamos una variable maxpre que sera igual a presupuesto mapeado a max que devuelve el valor mas alto de la columna.
+
+  val minpre = presupuesto.map(_.).filter(_ != 0).min  //creamos una variable minpre que sera igual a presupuesto mapeado a y luego filtrado para que solo devuelva todo aquellos valores diferente de 0 y aplica la funcion min(devuelve el valor minimo de la columna.
 
 
-  val sumpre = presupuesto.map(_.).sum
+  val sumpre = presupuesto.map(_.).sum  //Mapea y aplica la funcion sum (suma todos los elementos de la colección(valores de la columna).
 
-  val lenpre = presupuesto.map(_.).length
+  val lenpre = presupuesto.map(_.).length // Mapea y aplica la funcion length(devuelve la logintud de la columna).
 
-  val avgpre = sumpre / lenpre
+  val avgpre = sumpre / lenpre // Se crea una val avgpre que sera el promedio siendo resultado de la suma y division de la columna (sumpre y lenpre).
+
+Y usamos estas sentencias como referencia para las estadisticas de las demas columnas(exixten variaciónes, algunas deben ser convertidas a real o Long(numero entero grande) dependiendo de la naturaleza de los valores de la columna.
+
 
 
 
