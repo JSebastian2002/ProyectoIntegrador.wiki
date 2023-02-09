@@ -18,14 +18,13 @@ Añadimos los siguientes imports en nuestro Main:
 ### import com.github.tototoshi.csv._
 ### import java.io.File
 
-La siguiente sentencia va al inicio de nuestro programa, esta sentencia permite la lectura del archivo CSV
+Las siguientes sentencias van al inicio de nuestro programa, permiten la lectura del archivo CSV
 
 val reader = CSVReader.open(new File("<ruta_a>/movie_dataset.csv"))
 val data = reader.allWithHeaders()
 reader.close()
 
-
-(new File("<ruta_a>/movie_dataset.csv")) : Se debe colocar la ruta especifica en donde se ubica nuestro archivo CSV
+(new File("<ruta_a>/movie_dataset.csv")) : En esta linea se debe colocar la ruta especifica en donde se ubica nuestro archivo CSV
 
 Ya realizada la lecutura del CSV, estamos listos para el siguiente apartado, el analisis exploratorio de los datos
 
