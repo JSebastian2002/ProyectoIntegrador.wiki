@@ -42,51 +42,41 @@ El análisis exploratorio de estos datos se basará en lo siguiente:
 
 ### Graficas(Representaciónes en diagrama de barras,histogramas,etc)
 
-### Analisis acompañado de graficas de valores nulos y ceros 
+### Análisis acompañado de graficas de valores nulos y ceros 
 
-Todos estos analisis se haran en las columnas de tipo numerico y texto(String y JSON).
+Todos estos análisis se harán en las columnas de tipo numérico y texto (String y JSON).
 
-Para hacer las estadisticas basicas de las columnas numericas, debemos transformarlas a un valor de tipo numerico(Int,Double,Long) , para realizar esto primeramente con nuestro val data(aqui se almacenan todo el cojunto de datos del dataset) , debemos asignarle un nuevo val que puede tomar el nombre de la columna a la que vamos analizar, por ejemplo:   val budget = data  que corresponde a el presupuesto de la pelicula, luego con la funcion map, mapear para acceder a los valores de la columna "budget", luego hacer otro map para transformar los valores a entero(Int).
+Para hacer las estadísticas básicas de las columnas numéricas, debemos transformarlas a un valor de tipo numérico (Int, Double, Long), para realizar esto, primero con nuestro val "data" (aquí se almacenan todo el conjunto de datos del dataset), debemos asignarle un nuevo val que puede tomar el nombre de la columna a la que vamos a analizar, por ejemplo: val "budget" = data que corresponde al presupuesto de la película, luego con la función "map", mapear para acceder a los valores de la columna "budget", luego hacer otro "map" para transformar los valores a entero (Int).
 
 Ejemplo:
 
-     val presupuesto = data //asignamos.
+val presupuesto = data // asignamos
+.map(elemento => elemento("budget")) // mediante el mapeo accedemos a la columna "budget"
+.map(_.toInt) // Convertimos a Int.
 
-    .map(elemento => elemento("budget") mediante el mapeo accedemos a la columna budget.
+Ojo: Algunas columnas deben ser convertidas a un valor numérico con "Try", ya que pueden contener excepciones, por ejemplo:
 
-    .map(_.toint) //Convertimos a Int.
+val ingresos = data // ingresos (valores numéricos muy grandes: "250000000000", se requiere transformar a "toLong")
+.map(elem => elem("revenue")) // Accediendo a la columna "revenue"
+.map(elem => Try {
+elem.toLong // Se hace un "try" mediante el mapeado de la columna
+})
+.filter(f => f.isSuccess) // Filtra todos los elementos transformados correctamente
+.map(_.get) // Obtenemos los valores mediante la función "map" y la función "get"
 
-Ojo: Algunas columnas deben ser convertidas a un valor numerico con Try , ya que pueden contener exepciones, por ejemplo:
+Y en este ejemplo observamos las sentencias generales para tener listo nuestros valores para realizar la respectiva estadística, siguiendo con el primer ejemplo:
 
-  
-  val revenue = data //Ingresos(valores numericos muy grandes: "250000000000" , se requiere transformar a toLong
+val maxPre = presupuesto.max // creamos una variable "maxPre" que será igual a "presupuesto" mapeado a "max" que devuelve el valor más alto de la columna.
 
-    .map(elem => elem("revenue")) //Accediendo a la columna "revenue" 
+val minPre = presupuesto.filter(_ != 0).min // creamos una variable "minPre" que será igual a "presupuesto" filtrado para que solo devuelva todo aquello cuyo valor sea diferente de 0 y se aplica la función "min" (devuelve el valor mínimo de la columna).
 
-    .map(elem => Try {
-      (elem.toLong
-//Se hace un try mediante el mapeado de la columna
-    })
+Valor sumPre = presupuesto.map(_.).sum(); //Mapea y aplica la función suma (suma todos los elementos de la colección (valores de la columna).
 
-    .filter(f => f.isSuccess)   // Filtra todos los elementos transoformados correctamente.
+Valor lenPre = presupuesto.map(_.).length(); // Mapea y aplica la función length (devuelve la longitud de la columna).
 
-    .map(_.get)  // Obtenemos los valores mediante la funcion maeo y la funcion get
+Valor avgPre = sumaPresupuesto / longitudPresupuesto; // Se crea un valor promedioPresupuesto que será el resultado de la suma y la división de la columna (sumPre y lenPre).
 
-Y en este ejemplo observamos las sentencias generales para tener listo nuestros valores para realizar la respectiva estadistica, siguiendo con el primer ejemplo: 
-
-  val maxpre = presupuesto.map(_.).max  //creamos una variable maxpre que sera igual a presupuesto mapeado a max que devuelve el valor mas alto de la columna.
-
-  val minpre = presupuesto.map(_.).filter(_ != 0).min  //creamos una variable minpre que sera igual a presupuesto mapeado a y luego filtrado para que solo devuelva todo aquellos valores diferente de 0 y aplica la funcion min(devuelve el valor minimo de la columna.
-
-
-  val sumpre = presupuesto.map(_.).sum  //Mapea y aplica la funcion sum (suma todos los elementos de la colección(valores de la columna).
-
-  val lenpre = presupuesto.map(_.).length // Mapea y aplica la funcion length(devuelve la logintud de la columna).
-
-  val avgpre = sumpre / lenpre // Se crea una val avgpre que sera el promedio siendo resultado de la suma y division de la columna (sumpre y lenpre).
-
-Y usamos estas sentencias como referencia para las estadisticas de las demas columnas(exixten variaciónes, algunas deben ser convertidas a real o Long(numero entero grande) dependiendo de la naturaleza de los valores de la columna.
-
+Y utilizamos estas sentencias como referencia para las estadísticas de las demás columnas (existen variaciones, algunas deben ser convertidas a real o long (número entero grande) dependiendo de la naturaleza de los valores de la columna.
 
 
 
