@@ -25,22 +25,3 @@
 | crew | Boolean | proporciona informacion relacionada a la casilla anterior pesuto que tamiben nos muestra datos sobre las personas que tambien tienen un rol en la productoras de las peliculas | estos datos por lo general pasa sin pena ni gloria puesto que a los usuarios casi no le interesa saber quien hace que cosa en las peliculas solo la ven y punto |
 | director | String| proporciona informacion del director de la pelicula | para la mayoria el dato mas importante de una pelicula es su director puesto que es el encargado de sacar provecho de la historia que se cuenta sim embargo aqui tambien entra el crew de la pelicula puesto que el director suele contar con personas que ayudan a la hora de dirigir y montar una pelicula|
 |-----------|:-----------:|-----------:|  -----------:| 
-|HISTOGRAMAS|
-|Nombre imagen||Imagen correspondiente|
-|Presupuesto||![presupuesto](https://i.ibb.co/hdMP36f/24fc04f3-fd26-4634-8201-55c8a4a3055f.jpg)|
-|Años de lanzamiento||![lanzamiento](https://i.ibb.co/nQjjLSD/6aea18de-8ce8-4646-9ccb-fa6904bec38a.jpg)|
-|Duracion||![duracion](https://i.ibb.co/vP7Wb25/edc6f779-03d0-4a0c-aa8f-7ba54c10c8f8.jpg)|
-|Popularidad||![popularidad](https://i.ibb.co/dQMCw1D/ac0070ec-9e03-47b8-bb69-cf4cab8f084a.jpg)|
-|Ingresos||![ingresos](https://i.ibb.co/LdRCHv7/fc879114-36f6-44fe-b978-5cfb56b0af5c.jpg)|
-|Promedio de votos||![votos](https://i.ibb.co/fMvgyRD/821f6095-a58f-4bac-88bd-79a1dc1b02de.jpg)|
-|Conteo de votos||![conteo](https://i.ibb.co/64PRymQ/79389b7b-4667-43b9-8821-0a8d30782168.jpg)|
-|-----------|:-----------:|-----------:|  -----------:| 
-|Diagramas de barras|
-|Nombre imagen||Imagen correspondiente|
-|Compañía productora||![productora](https://i.ibb.co/zRBg6WG/1.jpg)|
-|Años de lanzamiento||![lanzamiento](https://i.ibb.co/nQjjLSD/6aea18de-8ce8-4646-9ccb-fa6904bec38a.jpg)|
-|Duracion||![duracion](https://i.ibb.co/vP7Wb25/edc6f779-03d0-4a0c-aa8f-7ba54c10c8f8.jpg)|
-|Popularidad||![popularidad](https://i.ibb.co/dQMCw1D/ac0070ec-9e03-47b8-bb69-cf4cab8f084a.jpg)|
-|Ingresos||![ingresos](https://i.ibb.co/LdRCHv7/fc879114-36f6-44fe-b978-5cfb56b0af5c.jpg)|
-|Promedio de votos||![votos](https://i.ibb.co/fMvgyRD/821f6095-a58f-4bac-88bd-79a1dc1b02de.jpg)|
-|Conteo de votos||![conteo](https://i.ibb.co/64PRymQ/79389b7b-4667-43b9-8821-0a8d30782168.jpg)|
