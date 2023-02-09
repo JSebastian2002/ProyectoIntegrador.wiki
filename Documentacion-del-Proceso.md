@@ -13,8 +13,8 @@ con la finalidad de poder acceder a sus metodos y clases que nos permitirá hace
 Luego creamos una clase de tipo Object con el nombre "Main" la cual heredera la clase App.
 
 Añadimos los siguientes imports en nuestro Main:
-### import com.github.tototoshi.csv._
-### import java.io.File
+# import com.github.tototoshi.csv._
+# import java.io.File
 
 La siguiente sentencia va al inicio de nuestro programa, esta sentencia permite la lectura del archivo CSV
 
