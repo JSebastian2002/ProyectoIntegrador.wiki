@@ -40,14 +40,14 @@ El análisis exploratorio de estos datos se basará en lo siguiente:
 
 ### Frecuencias
 
-### Análisis acompañado de graficas de valores nulos y ceros 
+### Análisis  de valores nulos y ceros 
 
 ### Graficas(Representaciónes en diagrama de barras,histogramas,etc)
 
 
 Todos estos análisis se harán en las columnas de tipo numérico y texto (String y JSON).
 
-## Análisis Columnas Numericas(Estadisticas Basicas)
+### Análisis Columnas Numericas(Estadisticas Basicas)
 
 Para hacer las estadísticas básicas de las columnas numéricas, debemos transformarlas a un valor de tipo numérico (Int, Double, Long), para realizar esto, primero con nuestro val "data" (aquí se almacenan todo el conjunto de datos del dataset), debemos asignarle un nuevo val que puede tomar el nombre de la columna a la que vamos a analizar, por ejemplo: val "budget" = data que corresponde al presupuesto de la película, luego con la función "map", mapear para acceder a los valores de la columna "budget", luego hacer otro "map" para transformar los valores a entero (Int).
 
@@ -147,7 +147,7 @@ Nota: En algunas columnas de tipo texto, existen palabras sin separador definido
     .reverse
 
 
-## Frecuencias en columnas tipo JSON
+### Frecuencias en columnas tipo JSON
 
 En este dataset existen 4 columnas JSON que son las siguientes:
 
@@ -229,3 +229,11 @@ mapeamos y tratamos nuestro jsValue como un String.
   println(productionCountries)
 
 
+
+### Análisis de valores nulos y ceros 
+
+
+
+
+
+## **Limpieza**
