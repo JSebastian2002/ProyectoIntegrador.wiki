@@ -150,7 +150,9 @@ Nota: En algunas columnas de tipo texto, existen palabras sin separador definido
 
 En este dataset existen 4 columnas JSON que son las siguientes:
 
-ProductionCompanies:  Arreglo de Objetos(JSONArray): [
+ProductionCompanies:  Arreglo de Objetos(JSONArray): 
+
+[
    {
       "name":"Ingenious Film Partners",
       "id":289
