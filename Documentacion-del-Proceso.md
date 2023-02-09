@@ -51,7 +51,24 @@ Para hacer las estadisticas basicas de las columnas numericas, debemos transform
 Ejemplo:
 
   val presupuesto = data //asignamos 
+
     .map(elemento => elemento("budget") mediante el mapeo accedemos a la columna budget
+
     .map(_.toint) //Convertimos a Int
+
+Y en este ejemplo observamos las sentencias generales para tener listo nuestros valores para realizar la respectiva estadistica, siguiendo con el ejemplo: 
+
+  val maxpre = presupuesto.map(_.).max  //creamos una variable maxpre que sera igual a presupuesto mapeado a max que devuelve el valor mas alto de la columna 
+
+  val minpre = presupuesto.map(_.).filter(_ != 0).min  //creamos una variable minpre que sera igual a presupuesto mapeado a y luego filtrado para que solo devuelva todo aquellos valores diferente de 0 y aplica la funcion min(devuelve el valor minimo de la columna
+
+
+  val sumpre = presupuesto.map(_.).sum
+
+  val lenpre = presupuesto.map(_.).length
+
+  val avgpre = sumpre / lenpre
+
+
 
 
