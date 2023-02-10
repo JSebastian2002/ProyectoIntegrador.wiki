@@ -441,7 +441,7 @@ A continuación el codigo con el que se realizo la población mediante Libreria 
 
 ![LIBRERIABASE](https://user-images.githubusercontent.com/73602805/217978314-be8e614c-ca18-4d61-9a88-e41b58fcf184.png)
 
-## * Conclución
+##* Conclución
 
 Primeramente la librería nos ayudara a conectarnos a nuestra base de datos y luego mediante las sentencias vamos realizando el código para poblar la tabla que queramos, una vez realizado esto, ejecutamos el Main y el programa se encargara automáticamente de la población en la base de datos.
 
