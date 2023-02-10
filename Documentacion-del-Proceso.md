@@ -64,7 +64,8 @@ Y utilizamos estas sentencias como referencia para las estadísticas de las dem�
 
 ### Análisis Columnas Texto(Frecuencias)
 
-En las columnas de tipo texto cómo original_language, original_title, keywords y etc, no podemos realizar estadisticas basicas , ya que estas solo corresponden con el analisis de valores tipo numericos, entonces para este caso, haremos frecuencia(Numero de veces que repite un elemento).
+En las columnas de tipo texto cómo original_language, original_title, keywords y etc. No podemos realizar estadísticas básicas, ya que estas solo corresponden con el análisis de valores tipo numéricos, entonces para este caso, haremos frecuencia(Número de veces que repite un elemento).
+
 
 Para sacar las frecuencias de cada columna usaremos como referencia estas sentencias:
 
@@ -102,7 +103,7 @@ Nota: En algunas columnas de tipo texto, existen palabras sin separador definido
 
     .flatMap(elem => elem.get("genres")) 
 
-    .flatMap(elem => elem.split("\\s"))  //Funcion Split para remplazar los espacios en blanco
+    .flatMap(elem => elem.split("\\s"))  //Función Split para remplazar los espacios en blanco
 
     .map {
       case "Science" => "Science Fiction"           
@@ -158,7 +159,7 @@ Para sacar la frecuencia de este tipo de datos, a continuación como referencia 
 
     .map(jsValue => jsValue.as[String])
 
-Accedemos a la columna JSON "production_countries" luego parseamos esta columna , con la funcion flatMap, sacamos el elemento de la clave "name"
+Accedemos a la columna JSON "production_countries" luego parseamos esta columna, con la función flatMap, sacamos el elemento de la clave "name"
 mapeamos y tratamos nuestro jsValue como un String.
 
 ------------------------------------------------------------------------------
@@ -173,9 +174,10 @@ mapeamos y tratamos nuestro jsValue como un String.
 
 ### Análisis de valores nulos y ceros 
 
-En este análisis trataremos de determinar cuantos 0 existen en las columnas numericas y cuantos vacios existen las columnas no numericas y JSON
+En este análisis trataremos de determinar cuántos 0 existen en las columnas numéricas y cuantos vacíos existen las columnas no numéricas y JSON
 
-A continuación el codigo referencial para nuestro análisis:
+A continuación, el código referencial para nuestro análisis:
+
 
   val budgetnys = data
 
@@ -194,9 +196,9 @@ A continuación el codigo referencial para nuestro análisis:
 
     .toList
 
-Este codigo nos sirve para todas las columnas numericas.
+Este código nos sirve para todas las columnas numéricas.
 
-A continuación el codigo referencial para las columnas de tipo texto(String):
+A continuación el código referencial para las columnas de tipo texto (String):
 
   val directorv = data
 
@@ -214,9 +216,9 @@ A continuación el codigo referencial para las columnas de tipo texto(String):
 
   println("Director: " + directorv)
 
-Este codigo nos sirve para todas las columnas texto.
+Este código nos sirve para todas las columnas texto.
 
-Finalmente, el codigo referencial para las columnas tipo JSON:
+Finalmente, el código referencial para las columnas tipo JSON:
 
   val productionCountriesg = data
 
@@ -346,12 +348,12 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 ![jobs](https://user-images.githubusercontent.com/73602805/217970125-8b03d44a-24c3-4327-8f37-4a0aba93d8eb.png)
 
 
-Una vez finalizado el Análisis de las columnas numericas,no numericas y columnas Json con sus respectivas graficas, se procede al siguiente apartado, la limpieza especial de las columna "Crew"
- 
+Una vez finalizado el Análisis de las columnas numéricas, no numéricas y columnas JSON con sus respectivas gráficas, se procede al siguiente apartado, la limpieza especial de las columnas "Crew"
+
 
 ## **Limpieza**
 
-### Librerias Necesarias:
+### Librerías Necesarias:
 
 * import com.github.tototoshi.csv._
 
@@ -391,8 +393,8 @@ EL codigo proporcionado por el docente realiza la limpieza del JSON no  valido.
 
     .filter(_.isSuccess)
 
-Mapea y llama a las tres funciones creadas previamente y luego mediante mapeos se hace el respectivo remplazo y parseo y se filtra los elementos 
-correctos
+    Mapea y llama a las tres funciones creadas previamente y luego mediante mapeos se hace el respectivo remplazo y parseo y se filtra los elementos 
+    correctos
 
 ## **Trabajo con base de datos**
 
@@ -418,9 +420,9 @@ Para la población de datos , se hizo de dos maneras:
 
 * SCRIPTS
 
-* LIBRERIA INSERT TO
+* LIBRERÍA INSERT TO
 
-1. SCRIPTS: Para la población mediante Scrips se hizo principalmente en tablas que solo conténian claves primarias, en este caso en base al modelo relacional, se pobló la tabla "director" y la tabla "Película"
+1. SCRIPTS: Para la población mediante Scripts se hizo principalmente en tablas que solo contenían claves primarias, en este caso en base al modelo relacional, se pobló la tabla "director" y la tabla "Película"
 
 A continuacion el codigo con el que se realizo la población mediante scripts:
 
@@ -428,16 +430,21 @@ A continuacion el codigo con el que se realizo la población mediante scripts:
 
 
 
-Este codigo genera un archivo .sql que se carga en la base de datos mysql y hace la tarea de poblar las tablas selecionadas.
-PD: Para un correcta generación de Scripts y no tener incovenientes con la población, debemos en nuestros campos String, aplicar la funcion EscapeMySql
+Este código genera un archivo .sql que se carga en la base de datos MySQL y hace la tarea de poblar las tablas seleccionadas.
+PD: Para un correcta generación de Scripts y no tener inconvenientes con la población, debemos en nuestros campos String, aplicar la función EscapeMySQL
 
-2.LIBRERIA INSER TO: Para la población mediante libreria scalikejdbc se hizo en tablas JSON y tablas intermedias o relaciones y tablas con claves foraneas
+
+2.LIBRERIA INSERT TO: Para la población mediante librería scalikejdbc se hizo en tablas JSON y tablas intermedias o relaciones y tablas con claves foráneas
+
 
 A continuación el codigo con el que se realizo la población mediante Libreria INSERT To
 
 ![LIBRERIABASE](https://user-images.githubusercontent.com/73602805/217978314-be8e614c-ca18-4d61-9a88-e41b58fcf184.png)
 
-Primeramente la libreria nos ayudara a conectarnos a nuestra base de datos y luego mediante las setencias vamos realizando el codigo para poblar la tabla que queramos, una vez realizado esto, ejecutamos el Main y el programa se encargara automaticamente de la población en la base de datos.
+Primeramente la librería nos ayudara a conectarnos a nuestra base de datos y luego mediante las sentencias vamos realizando el código para poblar la tabla que queramos, una vez realizado esto, ejecutamos el Main y el programa se encargara automáticamente de la población en la base de datos.
 
+En este proyecto de la asignatura de programación funcional y reactiva, se alcanzó no solo el objetivo propuesto, sino también una mejor comprensión del aprendizaje requerido en la asignatura. Además, se descubrieron nuevas y efectivas técnicas de programación que resultaron ser de gran utilidad. La combinación de estos factores permitió un avance significativo en el desarrollo de habilidades y conocimientos en el área de programación y base de datos, lo cual es fundamental para el crecimiento académico y personal.
 
+Además, el proyecto también fue una oportunidad para poner en práctica los conocimientos adquiridos y para aplicarlos en el proyecto integrador de la asignatura de Praticum, lo cual permitió una mayor comprensión y retención de los conceptos. La experiencia adquirida en este proyecto será de gran valor en futuros proyectos.
+En conclusión, este proyecto fue un éxito en términos de alcanzar el objetivo propuesto y en términos de aprendizaje y desarrollo.
 
