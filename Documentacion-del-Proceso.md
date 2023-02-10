@@ -410,7 +410,7 @@ Una vez finalizado el Análisis de las columnas numericas,no numericas y columna
 
 ## **Limpieza**
 
- ###Librerias Necesarias:
+### Librerias Necesarias:
 
 * import com.github.tototoshi.csv._
 
@@ -452,4 +452,11 @@ EL codigo proporcionado por el docente realiza la limpieza del JSON no  valido.
 
 Mapea y llama a las tres funciones creadas previamente y luego mediante mapeos se hace el respectivo remplazo y parseo y se filtra los elementos 
 correctos
+
+## **Trabajo con base de datos**
+
+Codigo:
+
+![Scala Base](https://user-images.githubusercontent.com/73602805/217975017-0504eb23-baa4-4f05-86fa-8fca4c836cf6.png)
+
 
