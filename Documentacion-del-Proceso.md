@@ -441,10 +441,10 @@ A continuación el codigo con el que se realizo la población mediante Libreria 
 
 ![LIBRERIABASE](https://user-images.githubusercontent.com/73602805/217978314-be8e614c-ca18-4d61-9a88-e41b58fcf184.png)
 
-## **Conclución**
 
 Primeramente la librería nos ayudara a conectarnos a nuestra base de datos y luego mediante las sentencias vamos realizando el código para poblar la tabla que queramos, una vez realizado esto, ejecutamos el Main y el programa se encargara automáticamente de la población en la base de datos.
 
+## **Conclución**
 En este proyecto de la asignatura de programación funcional y reactiva, se alcanzó no solo el objetivo propuesto, sino también una mejor comprensión del aprendizaje requerido en la asignatura. Además, se descubrieron nuevas y efectivas técnicas de programación que resultaron ser de gran utilidad. La combinación de estos factores permitió un avance significativo en el desarrollo de habilidades y conocimientos en el área de programación y base de datos, lo cual es fundamental para el crecimiento académico y personal.
 
 Además, el proyecto también fue una oportunidad para poner en práctica los conocimientos adquiridos y para aplicarlos en el proyecto integrador de la asignatura de Praticum, lo cual permitió una mayor comprensión y retención de los conceptos. La experiencia adquirida en este proyecto será de gran valor en futuros proyectos.
