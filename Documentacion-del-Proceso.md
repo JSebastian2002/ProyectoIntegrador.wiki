@@ -296,12 +296,66 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 
 ### Graficas(Representaciónes en diagrama de barras,histogramas,etc)
 
-1. Budget
+### Graficas(Columnas Numericas)
+
+*  Budget
+
 ![budgetnys](https://user-images.githubusercontent.com/73602805/217966483-80a6c1a3-0106-4f3e-b7d5-3acc16901b48.png)
 ![budgetop5](https://user-images.githubusercontent.com/73602805/217966486-49a523c7-e21b-4695-9231-4a82cf974dde.png)
 
+*  Popularity
+
+![poputop10](https://user-images.githubusercontent.com/73602805/217966965-66e8c22d-63e2-4a4f-b5de-ec3172b3ed41.png)
+
+*  Revenue
+
+![revenuetnys](https://user-images.githubusercontent.com/73602805/217967144-891a03e0-51bc-4408-9923-105ed7be5211.png)
+![revetop10](https://user-images.githubusercontent.com/73602805/217967148-9d521307-1146-498f-82e1-1929d216f7fb.png)
+
+*  VoteAverage
+
+![voteavgtop10](https://user-images.githubusercontent.com/73602805/217968411-c03a752f-1783-4767-b7c8-f76aca4c26a3.png)
+
+* VoteCount
+
+![votecountnys](https://user-images.githubusercontent.com/73602805/217968498-8ad5cad8-f665-4ec5-a8b9-d9e44e62f520.png)
+![votecountop10](https://user-images.githubusercontent.com/73602805/217968502-d625c2d0-2795-4ca6-9688-253be14150c0.png)
 
 
+### Graficas(Columnas Texto)
+
+* Original_Languages
+
+![originallan](https://user-images.githubusercontent.com/73602805/217968628-272d85ad-4e8f-486f-96a8-7fa69ae92358.png)
+
+* HomePage
+
+![homepagev](https://user-images.githubusercontent.com/73602805/217969069-4a19c24e-cf8d-455c-b37d-f713ad132c7f.png)
+
+
+* Genres
+
+![genres](https://user-images.githubusercontent.com/73602805/217969042-ec2377dc-37dd-464b-bca6-656c3e2a2b8d.png)
+![Genresv](https://user-images.githubusercontent.com/73602805/217969046-362afeb1-f7ba-4be0-b91a-bc9bd2455703.png)
+
+
+* Director
+
+![directores](https://user-images.githubusercontent.com/73602805/217969099-1f0ab66c-afeb-48e6-8fcb-1830f1cad660.png)
+![directorsn](https://user-images.githubusercontent.com/73602805/217969101-7a65d351-e363-4c6d-8e22-2a3bcd547a19.png)
+
+*Keywords
+
+![keywords](https://user-images.githubusercontent.com/73602805/217969145-5b92e8e7-4b88-451e-b2cf-872938331160.png)
+![keywordsv](https://user-images.githubusercontent.com/73602805/217969149-1e3ccdea-3253-445b-a547-19a52ac5dfbb.png)
+
+* Overview
+
+![overviewsyn](https://user-images.githubusercontent.com/73602805/217969511-5a24caa4-01f3-4b2f-b940-eecb46d25365.png)
+
+* Taglines
+
+![taglinessyn](https://user-images.githubusercontent.com/73602805/217969566-d9dd2732-fc23-492f-9dec-7e52e4dfa635.png)
 
 
 ## **Limpieza**
