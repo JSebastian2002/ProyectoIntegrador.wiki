@@ -404,7 +404,52 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 
 ![jobs](https://user-images.githubusercontent.com/73602805/217970125-8b03d44a-24c3-4327-8f37-4a0aba93d8eb.png)
 
-Una vez finalizado el Análisis de las columnas numericas,no numericas y columnas Json con sus respectivas graficas, se procede al siguiente apartado, la limpieza especial de las columnas "Crew" y "Cast"
+
+Una vez finalizado el Análisis de las columnas numericas,no numericas y columnas Json con sus respectivas graficas, se procede al siguiente apartado, la limpieza especial de las columna "Crew"
  
 
 ## **Limpieza**
+
+ ###Librerias Necesarias:
+
+* import com.github.tototoshi.csv._
+
+* import java.io.File
+
+* import play.api.libs.json._
+
+* import scala.util.{Failure, Success, Try}
+
+* import scala.util.matching.Regex
+
+Codigo: 
+
+![Crew Codigo Scala](https://user-images.githubusercontent.com/73602805/217971978-15044cee-38bd-4b89-bd74-bf117dd0edae.png)
+
+EL codigo proporcionado por el docente realiza la limpieza del JSON no  valido.
+
+1. Busqueda de patrones y remplazo mediante expresiones regulares (Se crean 3 funciones que realizan la tarea de limpieza)
+
+2.   val crew = data
+
+    .map(row => row("crew"))
+
+    .map(replacePattern2)
+
+    .map(replacePattern)
+
+    .map(replacePattern3)
+
+    .map(text => text.replace("'", "\""))
+
+    .map(text => text.replace("-u0027", "'"))
+
+    .map(text => text.replace("-u0022", "\\\""))
+
+    .map(text => Try(Json.parse(text)))
+
+    .filter(_.isSuccess)
+
+Mapea y llama a las tres funciones creadas previamente y luego mediante mapeos se hace el respectivo remplazo y parseo y se filtra los elementos 
+correctos
+
