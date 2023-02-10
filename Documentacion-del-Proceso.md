@@ -455,8 +455,48 @@ correctos
 
 ## **Trabajo con base de datos**
 
-Codigo:
+* Modelo Relacional:
 
-![Scala Base](https://user-images.githubusercontent.com/73602805/217975017-0504eb23-baa4-4f05-86fa-8fca4c836cf6.png)
+![Modelo Moviedataset](https://user-images.githubusercontent.com/73602805/217976414-fc378b64-fe5e-433a-a9a6-6310fef94c83.png)
+
+* Imports:
+  
+   *import play.api.libs.json._
+
+   *import scalikejdbc._
+
+   *import scalikejdbc.{AutoSession, ConnectionPool, DBSession}
+
+   *import java.nio.charset.StandardCharsets
+
+   *import java.nio.file.{Files, Paths, StandardOpenOption}
+
+   *import scala.util.matching.Regex
+   
+Para la población de datos , se hizo de dos maneras:
+
+* SCRIPTS
+
+* LIBRERIA INSERT TO
+
+1. SCRIPTS: Para la población mediante Scrips se hizo principalmente en tablas que solo conténian claves primarias, en este caso en base al modelo relacional, se pobló la tabla "director" y la tabla "Película"
+
+A continuacion el codigo con el que se realizo la población mediante scripts:
+
+![mediantescrip](https://user-images.githubusercontent.com/73602805/217978159-760b65d4-6a7e-4d60-a070-ebb2ac646e10.png)
+
+
+
+Este codigo genera un archivo .sql que se carga en la base de datos mysql y hace la tarea de poblar las tablas selecionadas.
+PD: Para un correcta generación de Scripts y no tener incovenientes con la población, debemos en nuestros campos String, aplicar la funcion EscapeMySql
+
+2.LIBRERIA INSER TO: Para la población mediante libreria scalikejdbc se hizo en tablas JSON y tablas intermedias o relaciones y tablas con claves foraneas
+
+A continuación el codigo con el que se realizo la población mediante Libreria INSERT To
+
+![LIBRERIABASE](https://user-images.githubusercontent.com/73602805/217978314-be8e614c-ca18-4d61-9a88-e41b58fcf184.png)
+
+Primeramente la libreria nos ayudara a conectarnos a nuestra base de datos y luego mediante las setencias vamos realizando el codigo para poblar la tabla que queramos, una vez realizado esto, ejecutamos el Main y el programa se encargara automaticamente de la población en la base de datos.
+
 
 
