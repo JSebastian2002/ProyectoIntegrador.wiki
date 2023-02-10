@@ -232,6 +232,74 @@ mapeamos y tratamos nuestro jsValue como un String.
 
 ### Análisis de valores nulos y ceros 
 
+En este análisis trataremos de determinar cuantos 0 existen en las columnas numericas y cuantos vacios existen las columnas no numericas y JSON
+
+A continuación el codigo referencial para nuestro análisis:
+
+  val budgetnys = data
+
+    .map(elem => elem("budget"))
+
+    .map(_.toInt)
+
+    .groupBy {
+      case 0 => None      //Si existen 0 en la columna , 0 pasará a None(Nulos)
+
+      case (_) => Some    // Los valores que son diferentes de 0 pasaran a Some(Presentes)
+
+    }
+
+    .map { case (keyword, lista) => (keyword, lista.size) } 
+
+    .toList
+
+Este codigo nos sirve para todas las columnas numericas.
+
+A continuación el codigo referencial para las columnas de tipo texto(String):
+
+  val directorv = data
+
+    .map(row => row("director"))
+
+    .groupBy {
+      case "" => None  //Si existen espacios vacion en la columna ,  pasarán a None(Nulos)
+
+
+      case (_) => Some  // Los valores que son diferentes de espacio vacio pasaran a Some(Presentes)
+
+    }
+    .map { case (keyword, lista) => (keyword, lista.size) }
+    .toList
+
+  println("Director: " + directorv)
+
+Este codigo nos sirve para todas las columnas texto.
+
+Finalmente, el codigo referencial para las columnas tipo JSON:
+
+  val productionCountriesg = data
+
+    .flatMap(row => row.get("production_countries"))
+
+    .groupBy {
+
+      case "[]" => None  //Si existen  [] en la columna ,  pasarán a None(Nulos)
+
+      case (_) => Some   // Los valores que son diferentes de [] pasaran a Some(Presentes)
+
+    }
+    .map { case (keyword, lista) => (keyword, lista.size) }
+
+    .toList
+
+  println("Production Countries :" + productionCountriesg)
+
+### Graficas(Representaciónes en diagrama de barras,histogramas,etc)
+
+1. Budget
+![budgetnys](https://user-images.githubusercontent.com/73602805/217966483-80a6c1a3-0106-4f3e-b7d5-3acc16901b48.png)
+![budgetop5](https://user-images.githubusercontent.com/73602805/217966486-49a523c7-e21b-4695-9231-4a82cf974dde.png)
+
 
 
 
