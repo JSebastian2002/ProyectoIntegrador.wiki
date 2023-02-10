@@ -53,37 +53,12 @@ Para hacer las estadísticas básicas de las columnas numéricas, debemos transf
 
 Ejemplo:
 
-val presupuesto = data // asignamos
-
-.map(elemento => elemento("budget")) // mediante el mapeo accedemos a la columna "budget"
-
-.map(_.toInt) // Convertimos a Int.
-
-Ojo: Algunas columnas deben ser convertidas a un valor numérico con "Try", ya que pueden contener excepciones, por ejemplo:
-
-val ingresos = data // ingresos (valores numéricos muy grandes: "250000000000", se requiere transformar a "toLong")
-
-.map(elem => elem("revenue")) // Accediendo a la columna "revenue"
-
-.map(elem => Try {
-elem.toLong // Se hace un "try" mediante el mapeado de la columna
-
-})
-.filter(f => f.isSuccess) // Filtra todos los elementos transformados correctamente
-
-.map(_.get) // Obtenemos los valores mediante la función "map" y la función "get"
+![p1](https://user-images.githubusercontent.com/73602805/217979160-5dca7a44-8fdd-4c19-af50-13a91c98de3a.png)
 
 Y en este ejemplo observamos las sentencias generales para tener listo nuestros valores para realizar la respectiva estadística, siguiendo con el primer ejemplo:
 
-val maxPre = presupuesto.max // creamos una variable "maxPre" que será igual a "presupuesto" mapeado a "max" que devuelve el valor más alto de la columna.
+![p2](https://user-images.githubusercontent.com/73602805/217979350-bc69edd2-d80d-4b6b-b83c-ff5a616c0130.png)
 
-val minPre = presupuesto.filter(_ != 0).min // creamos una variable "minPre" que será igual a "presupuesto" filtrado para que solo devuelva todo aquello cuyo valor sea diferente de 0 y se aplica la función "min" (devuelve el valor mínimo de la columna).
-
-Valor sumPre = presupuesto.map(_.).sum(); //Mapea y aplica la función suma (suma todos los elementos de la colección (valores de la columna).
-
-Valor lenPre = presupuesto.map(_.).length(); // Mapea y aplica la función length (devuelve la longitud de la columna).
-
-Valor avgPre = sumaPresupuesto / longitudPresupuesto; // Se crea un valor promedioPresupuesto que será el resultado de la suma y la división de la columna (sumPre y lenPre).
 
 Y utilizamos estas sentencias como referencia para las estadísticas de las demás columnas (existen variaciones, algunas deben ser convertidas a real o long (número entero grande) dependiendo de la naturaleza de los valores de la columna.
 
@@ -153,55 +128,23 @@ En este dataset existen 4 columnas JSON que son las siguientes:
 
 ### ProductionCompanies:  Arreglo de Objetos(JSONArray): 
 
-[
-   {
-      "name":"Ingenious Film Partners",
-      "id":289
-   },
-   {
-      "name":"Twentieth Century Fox Film Corporation",
-      "id":306
-   },
-   {
-      "name":"Dune Entertainment",
-      "id":444
-   },
-   {
-      "name":"Lightstorm Entertainment",
-      "id":574
-   }
-]
+![JSON1](https://user-images.githubusercontent.com/73602805/217979500-2b3a77e7-83ec-49b7-b816-47c217e22449.png)
 
 ### Production Countries: JSON De tipo Arreglo(JSONArray):
 
 
-[{"iso_3166_1": "US", "name": "United States of America"}, {"iso_3166_1": "GB", "name": "United Kingdom"}]
+![json2](https://user-images.githubusercontent.com/73602805/217979608-af3becbb-f2c6-4336-aeea-430f516507e1.png)
+
 
 ### Spoken Languages: JSON De tipo Arreglo(JSONArray):
 
-[{"iso_639_1": "en", "name": "English"}]
+![json3](https://user-images.githubusercontent.com/73602805/217979789-df0ed25a-ab07-42c7-b575-19724a29d7e8.png)
+
 
 
 ### Crew: JSON De tipo Arreglo(JSONArray):
 
-[
-   {
-      "name":"Andrew Stanton",
-      "gender":2,
-      "department":"Writing",
-      "job":"Screenplay",
-      "credit_id":"52fe479ac3a36847f813eaa3",
-      "id":7
-   },
-   {
-      "name":"Andrew Stanton",
-      "gender":2,
-      "department":"Directing",
-      "job":"Director",
-      "credit_id":"52fe479ac3a36847f813ea65",
-      "id":7
-   }
-]
+![json4](https://user-images.githubusercontent.com/73602805/217979908-1ea9e7db-9f67-4bbf-aebb-179923190ada.png)
 
 Para sacar la frecuencia de este tipo de datos, a continuación como referencia las sentencias de análisis en unos de los 4 JSON que hay:
 
@@ -212,7 +155,6 @@ Para sacar la frecuencia de este tipo de datos, a continuación como referencia 
     .map(row => Json.parse(row))
 
     .flatMap(jsonData => jsonData \\ "name")
-
 
     .map(jsValue => jsValue.as[String])
 
@@ -227,7 +169,6 @@ mapeamos y tratamos nuestro jsValue como un String.
     .reverse
     .take(10)
   println(productionCountries)
-
 
 
 ### Análisis de valores nulos y ceros 
