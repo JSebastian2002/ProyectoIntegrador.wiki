@@ -301,6 +301,8 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 *  Budget
 
 ![budgetnys](https://user-images.githubusercontent.com/73602805/217966483-80a6c1a3-0106-4f3e-b7d5-3acc16901b48.png)
+
+
 ![budgetop5](https://user-images.githubusercontent.com/73602805/217966486-49a523c7-e21b-4695-9231-4a82cf974dde.png)
 
 *  Popularity
@@ -310,6 +312,8 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 *  Revenue
 
 ![revenuetnys](https://user-images.githubusercontent.com/73602805/217967144-891a03e0-51bc-4408-9923-105ed7be5211.png)
+
+
 ![revetop10](https://user-images.githubusercontent.com/73602805/217967148-9d521307-1146-498f-82e1-1929d216f7fb.png)
 
 *  VoteAverage
@@ -319,6 +323,8 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 * VoteCount
 
 ![votecountnys](https://user-images.githubusercontent.com/73602805/217968498-8ad5cad8-f665-4ec5-a8b9-d9e44e62f520.png)
+
+
 ![votecountop10](https://user-images.githubusercontent.com/73602805/217968502-d625c2d0-2795-4ca6-9688-253be14150c0.png)
 
 
@@ -336,17 +342,22 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 * Genres
 
 ![genres](https://user-images.githubusercontent.com/73602805/217969042-ec2377dc-37dd-464b-bca6-656c3e2a2b8d.png)
+
+
 ![Genresv](https://user-images.githubusercontent.com/73602805/217969046-362afeb1-f7ba-4be0-b91a-bc9bd2455703.png)
 
 
 * Director
 
 ![directores](https://user-images.githubusercontent.com/73602805/217969099-1f0ab66c-afeb-48e6-8fcb-1830f1cad660.png)
+
+
 ![directorsn](https://user-images.githubusercontent.com/73602805/217969101-7a65d351-e363-4c6d-8e22-2a3bcd547a19.png)
 
-*Keywords
+* Keywords
 
 ![keywords](https://user-images.githubusercontent.com/73602805/217969145-5b92e8e7-4b88-451e-b2cf-872938331160.png)
+
 ![keywordsv](https://user-images.githubusercontent.com/73602805/217969149-1e3ccdea-3253-445b-a547-19a52ac5dfbb.png)
 
 * Overview
@@ -357,5 +368,43 @@ Finalmente, el codigo referencial para las columnas tipo JSON:
 
 ![taglinessyn](https://user-images.githubusercontent.com/73602805/217969566-d9dd2732-fc23-492f-9dec-7e52e4dfa635.png)
 
+
+### Graficas(Columnas JSON)
+
+* Production Companies
+
+![productcom](https://user-images.githubusercontent.com/73602805/217969945-7db32d75-9599-46e6-9c5a-dd31be59eeec.png)
+
+![proudctioncompanies](https://user-images.githubusercontent.com/73602805/217969947-89a3acf2-4d2f-480c-b0cc-6f69428731cf.png)
+
+* Production Countries
+
+![productcont](https://user-images.githubusercontent.com/73602805/217970012-2b2ee345-4dc0-4f5a-bec4-0cde33882e7e.png)
+
+![proudctioncontries](https://user-images.githubusercontent.com/73602805/217970015-2042d852-1b7a-4cd4-9ef1-4ad63ae42325.png)
+
+* Spoken Languages
+
+![spokenlang](https://user-images.githubusercontent.com/73602805/217970090-eddf65ac-ff28-41ec-b76f-22d24a155f22.png)
+
+![spokenlanguages](https://user-images.githubusercontent.com/73602805/217970091-b465d7c8-3603-4d07-a8b0-1a8d6dc8799b.png)
+
+
+
+* Crew
+
+![crewsn](https://user-images.githubusercontent.com/73602805/217970115-93a3b560-78ae-42aa-8dfe-6562224539e5.png)
+
+
+![departments](https://user-images.githubusercontent.com/73602805/217970120-1b190d04-2037-4318-83be-1d41b019462e.png)
+
+
+![gender](https://user-images.githubusercontent.com/73602805/217970123-47b9835d-729f-49a1-b85a-1ce48ded8465.png)
+
+
+![jobs](https://user-images.githubusercontent.com/73602805/217970125-8b03d44a-24c3-4327-8f37-4a0aba93d8eb.png)
+
+Una vez finalizado el Análisis de las columnas numericas,no numericas y columnas Json con sus respectivas graficas, se procede al siguiente apartado, la limpieza especial de las columnas "Crew" y "Cast"
+ 
 
 ## **Limpieza**
